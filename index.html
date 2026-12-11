@@ -1,0 +1,156 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>კითხვის ჯადოსნური სამყარო</title>
+<style>
+:root{--ink:#26324b;--muted:#65718a;--purple:#7657d5;--pink:#ff7fa8;--yellow:#ffd45c;--mint:#65d6bd;--blue:#75b9f7;--paper:#fffdf8;--line:#ece9f6}
+*{box-sizing:border-box}body{margin:0;background:#f5f3ff;color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif}
+button{font:inherit;cursor:pointer;border:0}button:focus-visible,a:focus-visible{outline:3px solid #283d88;outline-offset:3px}
+.top{background:linear-gradient(115deg,#7256d3,#a16fe4 55%,#f18cb2);color:white;padding:18px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:21px}.logo{background:#fff;color:#7657d5;border-radius:18px;width:48px;height:48px;display:grid;place-items:center;font-size:27px;box-shadow:0 5px 0 #523ba6}
+.top-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pill{background:#ffffff25;border:1px solid #ffffff55;border-radius:30px;padding:9px 14px;font-weight:800}
+.shell{max-width:1180px;margin:auto;padding:20px 18px 50px}.hero{background:var(--paper);border:2px solid white;border-radius:28px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 10px 28px #44308a0d;margin:8px 0 20px}
+.hero h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px}.hero p{color:var(--muted);font-size:17px;line-height:1.55;margin:0;max-width:620px}.hero-art{font-size:76px;min-width:130px;text-align:center;filter:drop-shadow(0 7px 4px #8e72c333)}
+.progress-wrap{margin-top:16px;max-width:440px}.progress-label{display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin-bottom:7px}.bar{height:12px;background:#eeeaf9;border-radius:20px;overflow:hidden}.bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#62d4b6,#f8cc59);border-radius:20px;transition:width .35s}
+.nav{display:flex;gap:9px;overflow-x:auto;padding:4px 0 14px;margin-bottom:12px}.nav button{white-space:nowrap;background:#fff;border:2px solid transparent;border-radius:16px;padding:12px 15px;color:#4c5570;font-weight:800;box-shadow:0 4px 12px #45338b0b}.nav button.active{background:#7657d5;color:white}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:18px 0}.section-head h2{margin:0;font-size:25px}.section-head p{margin:5px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:white;border:2px solid white;border-radius:23px;padding:17px;box-shadow:0 8px 22px #46348b0b}.story-card{cursor:pointer;transition:.18s}.story-card:hover{transform:translateY(-4px);border-color:#d8cdfb}.cover{height:130px;border-radius:18px;display:grid;place-items:center;font-size:65px;margin-bottom:13px}.story-card h3{margin:7px 0;font-size:19px}.story-card p{color:var(--muted);line-height:1.5;margin:0 0 12px}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{background:#f1edff;color:#7156c7;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:800}
+.primary,.secondary,.soft{border-radius:14px;padding:12px 17px;font-weight:900}.primary{background:var(--purple);color:white;box-shadow:0 4px 0 #543bb0}.secondary{background:#fff0f5;color:#b94b76}.soft{background:#eef8ff;color:#3b75a8}.primary:active,.secondary:active,.soft:active{transform:translateY(2px);box-shadow:none}
+.panel{background:white;border-radius:25px;padding:22px;box-shadow:0 8px 24px #46348b0b}.hidden{display:none!important}.back{background:#f1edff;color:#6d50c8;border-radius:12px;padding:9px 13px;font-weight:800;margin-bottom:14px}
+.reader-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.reader-title h2{margin:0}.reader-tools{display:flex;gap:8px;flex-wrap:wrap}
+.story-text{font-size:19px;line-height:1.9;max-width:820px;margin:20px auto}.story-text p{background:#fffdf8;border-radius:14px;padding:12px 16px;margin:10px 0}.word{border-bottom:3px dotted #e99ab8;color:#6849c3;font-weight:900;cursor:pointer;background:#f8f3ff;border-radius:5px;padding:0 2px}
+.callout{background:#fff6d9;border-radius:16px;padding:13px 16px;color:#745b1d;line-height:1.5}
+.quiz-q{font-size:20px;font-weight:900;margin:16px 0}.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.answer{background:#f5f2ff;border:2px solid #e7e0fb;border-radius:14px;padding:13px;text-align:left;font-weight:800;color:var(--ink)}.answer.correct{background:#e2faef;border-color:#6bcda5}.answer.wrong{background:#fff0f1;border-color:#f39aa5}.feedback{font-weight:800;min-height:28px;margin:12px 0}
+.match-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.match-row select{border:2px solid #e6e0f5;border-radius:12px;padding:11px;font:inherit}
+.sequence{display:flex;flex-wrap:wrap;gap:9px}.sequence button{background:#f4f0ff;border:2px solid #ded4fb;border-radius:13px;padding:12px;font-weight:800}
+.word-modal{position:fixed;inset:0;background:#17203b88;display:grid;place-items:center;padding:18px;z-index:10}.word-box{background:white;border-radius:24px;padding:24px;max-width:400px;width:100%;text-align:center;box-shadow:0 15px 50px #17152d44}.word-box .emoji{font-size:54px}.word-box h3{font-size:28px;margin:8px}.word-box p{font-size:18px;line-height:1.5;color:var(--muted)}
+.drawing{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px}.canvas-wrap{background:#fff;border:2px dashed #cfc5ee;border-radius:18px;overflow:hidden}.canvas-wrap canvas{display:block;width:100%;height:360px;touch-action:none}.draw-tools{display:flex;flex-direction:column;gap:10px}.draw-tools label{font-weight:800}.draw-tools input[type=color]{width:100%;height:45px;border:0;background:none}.draw-tools input[type=range]{width:100%}
+.share-box textarea{width:100%;min-height:100px;border:2px solid #e9e3f7;border-radius:14px;padding:12px;font:inherit;resize:vertical}
+.badge-card{background:linear-gradient(135deg,#fff5d8,#ffeaf2);border-radius:18px;padding:17px;text-align:center}.badge-card .emoji{font-size:38px}.muted{color:var(--muted)}.small{font-size:13px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#26324b;color:white;padding:12px 18px;border-radius:30px;z-index:20;box-shadow:0 5px 20px #0002}
+footer{text-align:center;color:#8a8fa3;font-size:13px;margin-top:30px}
+@media(max-width:700px){.hero{align-items:flex-start}.hero-art{font-size:54px;min-width:70px}.drawing{grid-template-columns:1fr}.draw-tools{display:grid;grid-template-columns:1fr 1fr}.story-text{font-size:17px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="logo">📚</div><div>კითხვის ჯადოსნური სამყარო<div style="font-size:12px;font-weight:600;opacity:.85">წაიკითხე • აღმოაჩინე • ითამაშე</div></div></div>
+ <div class="top-right"><div class="pill">⭐ <span id="points">0</span> ვარსკვლავი</div><div class="pill">🏅 <span id="level">მკითხველი</span></div></div>
+</header>
+<main class="shell">
+<section class="hero">
+ <div><h1>გამარჯობა, პატარა მკვლევარო! 🌈</h1><p>აირჩიე ამბავი, წაიკითხე შენს ტემპში, აღმოაჩინე ახალი სიტყვები და შეასრულე სახალისო მისიები. აქ ყოველი გვერდი ახალი თავგადასავალია!</p>
+ <div class="progress-wrap"><div class="progress-label"><span>ჩემი კითხვის გზა</span><span id="progressText">0 / 4 ამბავი</span></div><div class="bar"><span id="progressBar"></span></div></div></div>
+ <div class="hero-art">🦊📖✨</div>
+</section>
+<nav class="nav" aria-label="მთავარი მენიუ">
+ <button class="active" data-page="library">📚 ჩემი ბიბლიოთეკა</button><button data-page="words">✨ სიტყვების სამყარო</button><button data-page="games">🎮 ვითამაშოთ</button><button data-page="art">🎨 შემოქმედება</button><button data-page="share">💌 გაუზიარე</button><button data-page="rewards">🏆 ჩემი მიღწევები</button>
+</nav>
+<section id="library" class="page">
+ <div class="section-head"><div><h2>აირჩიე შენი ამბავი</h2><p>რომელი თავგადასავალი გეძახის დღეს?</p></div></div>
+ <div class="grid" id="storyGrid"></div>
+</section>
+<section id="reader" class="page hidden">
+ <button class="back" onclick="showPage('library')">← ბიბლიოთეკაში დაბრუნება</button>
+ <div class="panel">
+  <div class="reader-title"><h2 id="storyTitle"></h2><div class="reader-tools"><button class="soft" onclick="readAloud()">🔊 მომისმინე</button><button class="soft" onclick="stopSpeech()">⏹ გაჩერება</button></div></div>
+  <div class="callout" style="margin-top:14px">💡 <b>პატარა რჩევა:</b> წაიკითხე ნელა. თუ უცნობ სიტყვას დაინახავ, დააჭირე მას — ერთად გავიგოთ მისი მნიშვნელობა!</div>
+  <div class="story-text" id="storyText"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="primary" onclick="startQuiz()">🧩 შევამოწმო, რა გავიგე</button><button class="secondary" onclick="showPage('art')">🎨 დავხატო ამბავი</button></div>
+ </div>
+</section>
+<section id="words" class="page hidden">
+ <div class="section-head"><div><h2>✨ სიტყვების ჯადოსნური სამყარო</h2><p>აირჩიე სიტყვა და გაიგე, რას ნიშნავს.</p></div></div>
+ <div class="panel"><div class="grid" id="wordGrid"></div></div>
+</section>
+<section id="games" class="page hidden">
+ <div class="section-head"><div><h2>🎮 ვითამაშოთ და ვისწავლოთ</h2><p>თითოეული თამაში დაგეხმარება ამბის უკეთ გაგებაში.</p></div></div>
+ <div class="panel" id="gamePanel"><p>ჯერ აირჩიე და წაიკითხე ამბავი ბიბლიოთეკიდან. შემდეგ აქ დაბრუნდი და დაიწყე თამაში! 📖</p><button class="primary" onclick="showPage('library')">ამბის არჩევა</button></div>
+</section>
+<section id="art" class="page hidden">
+ <div class="section-head"><div><h2>🎨 ჩემი შემოქმედებითი კუთხე</h2><p>დახატე საყვარელი პერსონაჟი ან ამბის ახალი დასასრული.</p></div></div>
+ <div class="panel"><div class="drawing"><div class="canvas-wrap"><canvas id="paint" width="900" height="500" aria-label="სახატავი სივრცე"></canvas></div><div class="draw-tools">
+ <label>ფანქრის ფერი<input id="color" type="color" value="#7657d5"></label><label>ხაზის სისქე<input id="size" type="range" min="2" max="28" value="7"></label>
+ <button class="soft" onclick="clearCanvas()">🧽 თავიდან დაწყება</button><button class="primary" onclick="saveDrawing()">💾 ნახატის შენახვა</button>
+ <p class="small muted">შეგიძლია თითითაც დახატო ტელეფონზე.</p></div></div>
+ <div style="margin-top:18px"><label><b>მოიფიქრე ამბის გაგრძელება:</b></label><textarea id="ending" placeholder="ჩემი ამბავი ასე გაგრძელდებოდა..." style="width:100%;min-height:85px;border:2px solid #e9e3f7;border-radius:14px;padding:12px;font:inherit;margin-top:8px"></textarea></div>
+ </div>
+</section>
+<section id="share" class="page hidden">
+ <div class="section-head"><div><h2>💌 გაუზიარე მეგობარს</h2><p>მოუყევი სხვას, რა მოგეწონა და რა აღმოაჩინე.</p></div></div>
+ <div class="panel share-box"><label><b>რომელი ამბავი წაიკითხე?</b></label><select id="shareStory" style="width:100%;padding:12px;border:2px solid #e9e3f7;border-radius:12px;margin:8px 0 15px;font:inherit"></select>
+ <label><b>ჩემი საყვარელი პერსონაჟია...</b></label><input id="favorite" placeholder="მაგალითად: პატარა მელა" style="width:100%;padding:12px;border:2px solid #e9e3f7;border-radius:12px;margin:8px 0 15px;font:inherit">
+ <label><b>ყველაზე საინტერესო რამ, რაც გავიგე:</b></label><textarea id="discovery" placeholder="დღეს გავიგე, რომ..."></textarea>
+ <button class="primary" style="margin-top:12px" onclick="shareStory()">📨 ჩემი აზრის გაზიარება</button><div id="shareResult" class="callout hidden" style="margin-top:14px"></div></div>
+</section>
+<section id="rewards" class="page hidden">
+ <div class="section-head"><div><h2>🏆 ჩემი მიღწევები</h2><p>ყოველი წაკითხული ამბავი შენი პატარა გამარჯვებაა!</p></div></div>
+ <div class="grid"><div class="badge-card"><div class="emoji">🌱</div><b>პირველი ნაბიჯი</b><p class="small">პირველი ამბის წაკითხვა</p><span id="badge1">🔒 ჯერ არ გახსნილა</span></div><div class="badge-card"><div class="emoji">🔎</div><b>სიტყვების მაძიებელი</b><p class="small">ახალი სიტყვის აღმოჩენა</p><span id="badge2">🔒 ჯერ არ გახსნილა</span></div><div class="badge-card"><div class="emoji">🎨</div><b>პატარა მხატვარი</b><p class="small">ნახატის შენახვა</p><span id="badge3">🔒 ჯერ არ გახსნილა</span></div><div class="badge-card"><div class="emoji">📚</div><b>ამბების მცოდნე</b><p class="small">ოთხივე ამბის დასრულება</p><span id="badge4">🔒 ჯერ არ გახსნილა</span></div></div>
+ <div class="panel" style="margin-top:16px"><h3>📖 დასრულებული ისტორიები</h3><ul id="completedList" class="muted"><li>ჯერ არცერთი ამბავი არ დაგისრულებია.</li></ul></div>
+</section>
+<footer>შექმნილია ბავშვებისთვის — იკითხე შენს ტემპში და ისიამოვნე აღმოჩენებით! 🌟</footer>
+</main>
+<div id="wordModal" class="word-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalWord" onclick="if(event.target===this)closeWord()"><div class="word-box"><div class="emoji" id="modalEmoji">💡</div><h3 id="modalWord"></h3><p id="modalDef"></p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="soft" onclick="speakWord()">🔊 მოსმენა</button><button class="primary" onclick="closeWord()">გასაგებია!</button></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<script>
+const stories=[
+{id:'puppy',title:'პატარა ლეკვის დიდი თავგადასავალი',emoji:'🐶',bg:'#fff0d8',tag:'ცხოველები',desc:'დაკარგული ლეკვი სახლს ეძებს და ახალ მეგობრებს ხვდება.',paras:[
+'ერთ მზიან დილას პატარა ლეკვი, სახელად ბუბუ, პარკში სეირნობდა. ის პეპლებს დასდევდა და მხიარულად ყეფდა. უცებ აღმოაჩინა, რომ ნაცნობი გზა ვეღარ იპოვა.',
+'ბუბუს შეეშინდა, მაგრამ არ დანებდა. გზაზე შეხვდა კეთილ კუს. კუმ უთხრა: „ნუ გეშინია, ერთად მოვძებნოთ შენი სახლი“. მათ გზას გაუყვნენ და ყველა ნიშანს ყურადღებით აკვირდებოდნენ.',
+'მალე მათ პატარა ჩიტი შეუერთდა. ჩიტმა მაღალი ხიდან დაინახა ლურჯი სახლი, რომლის ეზოშიც წითელი ბურთი ეგდო. ბუბუს გაახსენდა — ეს მისი სახლია!',
+'როცა ბუბუ სახლში დაბრუნდა, პატრონმა სიხარულით ჩაიხუტა. ბუბუმ იმ დღეს გაიგო, რომ დახმარების თხოვნა და მეგობრების პოვნა ძალიან მნიშვნელოვანია.'
+],words:{'დანებდა':['💪','ცდა არ შეწყვიტა, არ გაჩერდა.'],'ნიშანი':['🪧','რაღაც, რაც გზის ან ადგილის ამოცნობაში გვეხმარება.'],'შეუერთდა':['🤝','სხვებთან ერთად დაიწყო ყოფნა ან მოქმედება.']},questions:[['რატომ დაიკარგა ბუბუ?',['პეპლებს დასდევდა','სახლი გაყიდა','ავტობუსში ავიდა'],0],['ვინ დაეხმარა ბუბუს?',['მხოლოდ მეფემ','კუმ და ჩიტმა','დიდმა დათვმა'],1],['რა არის ამბის მთავარი აზრი?',['არავის უნდა ველაპარაკოთ','დახმარების თხოვნა და მეგობრობა მნიშვნელოვანია','პარკში თამაში აკრძალულია'],1]],sequence:['ბუბუ პარკში სეირნობდა.','ბუბუმ გზა დაკარგა.','კუ და ჩიტი დაეხმარნენ.','ბუბუ სახლში დაბრუნდა.']},
+{id:'car',title:'წითელი მანქანის საიდუმლო გზა',emoji:'🚗',bg:'#e5f3ff',tag:'მანქანები',desc:'პატარა მანქანა დაბრკოლებებს გადალახავს და სწორ გზას პოულობს.',paras:[
+'წითელ მანქანას, სახელად ტურბოს, ძალიან უყვარდა ახალი გზების აღმოჩენა. ერთ დღეს მან მეგობრებს რბოლა შესთავაზა. გამარჯვებული ტყის ბოლოს დამალულ ვარსკვლავს იპოვიდა.',
+'გზაზე სამი დაბრკოლება დახვდათ: პატარა ხიდი, ტალახიანი მოსახვევი და გზის ნიშანი. ტურბომ სიჩქარე შეანელა და ნიშანი ყურადღებით წაიკითხა.',
+'ნიშანზე ეწერა: „ხიდზე ნელა გაიარე“. ტურბომ მეგობრებსაც გააფრთხილა. ყველამ ფრთხილად გაიარა ხიდი, შემდეგ კი ტალახიან გზაზე ერთმანეთს დაეხმარა.',
+'ბოლოს მათ ვარსკვლავი იპოვეს. ტურბო ყველაზე სწრაფი არ ყოფილა, მაგრამ მეგობრებმა ის ყველაზე ყურადღებიან მძღოლად დაასახელეს.'
+],words:{'დაბრკოლება':['🪨','რაღაც, რაც გზაზე ხელს გვიშლის.'],'მოსახვევი':['↪️','გზის ადგილი, სადაც მიმართულება იცვლება.'],'გააფრთხილა':['📣','წინასწარ უთხრა, რომ ფრთხილად ყოფილიყო.']},questions:[['რა იპოვეს ტყის ბოლოს?',['ვარსკვლავი','სახლი','ბურთი'],0],['რატომ შეანელა ტურბომ?',['დაიძინა','ნიშანზე ეწერა, რომ ნელა უნდა გაევლო','ბენზინი გაუთავდა'],1],['როგორი მძღოლი იყო ტურბო?',['ყურადღებიანი','უხეში','ზარმაცი'],0]],sequence:['ტურბომ რბოლა შესთავაზა.','მეგობრებს დაბრკოლებები შეხვდათ.','ტურბომ ნიშანი წაიკითხა.','მეგობრებმა ვარსკვლავი იპოვეს.']},
+{id:'dragon',title:'დრაკონი, რომელსაც სიცილი უყვარდა',emoji:'🐉',bg:'#f0eaff',tag:'ზღაპარი და იუმორი',desc:'პატარა დრაკონი ცეცხლის ნაცვლად საპნის ბუშტებს უშვებს.',paras:[
+'ერთ შორეულ ქვეყანაში ცხოვრობდა პატარა დრაკონი დუდუ. სხვა დრაკონები ცეცხლს უშვებდნენ, დუდუ კი ცხვირიდან ფერად საპნის ბუშტებს აფრქვევდა.',
+'ერთ დღეს სოფელში დიდი შეჯიბრი მოაწყვეს. დუდუს ეგონა, რომ ყველა დასცინებდა, ამიტომ მონაწილეობა არ უნდოდა. მისმა მეგობარმა უთხრა: „შენი განსხვავებულობა შენი ძალაა!“',
+'დუდუ მაინც გავიდა სცენაზე. მან ისეთი დიდი ბუშტი გაუშვა, რომ შიგნით მთელი სოფელი ირეკლებოდა. ბავშვებმა სიცილი დაიწყეს და ბუშტებს სიხარულით გაჰყვნენ.',
+'დუდუმ პირველი ადგილი ვერ მოიგო, მაგრამ ყველაზე მხიარული ჯილდო მიიღო. მან გაიგო, რომ ყველას თავისი განსაკუთრებული ნიჭი აქვს.'
+],words:{'აფრქვევდა':['🫧','ბევრ პატარა წვეთს ან ბუშტს უშვებდა.'],'მონაწილეობა':['🙋','როცა რაიმე საქმეში ან თამაშში ერთვებ.'],'განსაკუთრებული':['🌟','სხვებისგან გამორჩეული, თავისებური.']},questions:[['რას უშვებდა დუდუ ცხვირიდან?',['ცეცხლს','საპნის ბუშტებს','წყალს'],1],['რატომ არ უნდოდა შეჯიბრში მონაწილეობა?',['ეგონა, დასცინებდნენ','არ იცოდა გზა','დაიღალა'],0],['რა ისწავლა დუდუმ?',['ყველა ერთნაირი უნდა იყოს','თავისი ნიჭი უნდა დამალოს','ყველას თავისი განსაკუთრებული ნიჭი აქვს'],2]],sequence:['დუდუ ბუშტებს უშვებდა.','სოფელში შეჯიბრი მოაწყვეს.','დუდუმ დიდი ბუშტი გაუშვა.','დუდუმ მხიარული ჯილდო მიიღო.']},
+{id:'friends',title:'რობოს და ლილეს საიდუმლო მისია',emoji:'🤖',bg:'#e4fff6',tag:'მეგობრობა და გამოწვევა',desc:'ორი მეგობარი საიდუმლო რუკის მიხედვით ოთხ მისიას ასრულებს.',paras:[
+'რობოს და ლილეს ძველი ყუთი იპოვეს. ყუთში ფერადი რუკა იდო. რუკაზე ეწერა: „იპოვეთ ოთხი მინიშნება და გაიგეთ საიდუმლო!“',
+'პირველი მინიშნება ბიბლიოთეკაში იყო. მათ წიგნის ყდაზე დახატული მთვარე შენიშნეს. მეორე მინიშნება ბაღში იპოვეს — პატარა ლურჯი ქვა.',
+'მესამე დავალება რთული აღმოჩნდა. რუკაზე გამოსახული ნიშნები ვერ გაიგეს. რობომ იჩქარა, მაგრამ ლილემ შესთავაზა, ნელა წაეკითხათ ინსტრუქცია. ასე იპოვეს სწორი პასუხი.',
+'ბოლო მინიშნება მათ ძველ ხესთან ელოდათ. ყუთში პატარა წერილი იდო: „საუკეთესო აღმოჩენა ის არის, რომელსაც მეგობარს უზიარებ“. მათ წერილი კლასელებსაც წაუკითხეს.'
+],words:{'მინიშნება':['🧩','პატარა ინფორმაცია, რომელიც პასუხის პოვნაში გვეხმარება.'],'ინსტრუქცია':['📋','წესი ან ახსნა, რომელიც გვიჩვენებს, რა უნდა გავაკეთოთ.'],'აღმოჩენა':['🔍','როცა ახალ ან უცნობ რამეს იპოვი.']},questions:[['რა იპოვეს რობომ და ლილემ ყუთში?',['ბურთი','ფერადი რუკა','სათამაშო მანქანა'],1],['როგორ გადაჭრეს რთული დავალება?',['ინსტრუქცია ნელა წაიკითხეს','ყუთი გადააგდეს','სახლში წავიდნენ'],0],['რა იყო წერილის მთავარი აზრი?',['აღმოჩენა მეგობრებს უნდა გავუზიაროთ','არავის ვუთხრათ საიდუმლო','წიგნები არ წავიკითხოთ'],0]],sequence:['მეგობრებმა ყუთი იპოვეს.','ბიბლიოთეკაში პირველი მინიშნება ნახეს.','რთული ინსტრუქცია ერთად წაიკითხეს.','საიდუმლო წერილი კლასელებს გაუზიარეს.']}
+];
+let current=null,questionIndex=0,score=0,answered=false,points=Number(localStorage.getItem('readPoints')||0),completed=JSON.parse(localStorage.getItem('readCompleted')||'[]'),wordFound=localStorage.getItem('wordFound')==='1',artSaved=localStorage.getItem('artSaved')==='1';
+const $=id=>document.getElementById(id);
+function update(){ $('points').textContent=points;$('level').textContent=points>=80?'კითხვის ოსტატი':points>=35?'ცნობისმოყვარე':'მკითხველი';$('progressText').textContent=completed.length+' / 4 ამბავი';$('progressBar').style.width=(completed.length/4*100)+'%';$('badge1').textContent=completed.length?'✅ გახსნილია':'🔒 ჯერ არ გახსნილა';$('badge2').textContent=wordFound?'✅ გახსნილია':'🔒 ჯერ არ გახსნილა';$('badge3').textContent=artSaved?'✅ გახსნილია':'🔒 ჯერ არ გახსნილა';$('badge4').textContent=completed.length===4?'✅ გახსნილია':'🔒 ჯერ არ გახსნილა';$('completedList').innerHTML=completed.length?completed.map(id=>'<li>'+stories.find(s=>s.id===id).title+' ✅</li>').join(''):'<li>ჯერ არცერთი ამბავი არ დაგისრულებია.</li>';}
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2200)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='games'&&!current)$('gamePanel').innerHTML='<p>ჯერ აირჩიე და წაიკითხე ამბავი ბიბლიოთეკიდან. შემდეგ აქ დაბრუნდი და დაიწყე თამაში! 📖</p><button class="primary" onclick="showPage(\\'library\\')">ამბის არჩევა</button>'}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function renderLibrary(){$('storyGrid').innerHTML=stories.map(s=>`<article class="card story-card" onclick="openStory('${s.id}')"><div class="cover" style="background:${s.bg}">${s.emoji}</div><div class="tags"><span class="tag">${s.tag}</span>${completed.includes(s.id)?'<span class="tag" style="background:#e4faef;color:#28835f">წაკითხულია ✓</span>':''}</div><h3>${s.title}</h3><p>${s.desc}</p><button class="primary">წავიკითხო →</button></article>`).join('')}
+function openStory(id){current=stories.find(s=>s.id===id);$('storyTitle').textContent=current.title;$('storyText').innerHTML=current.paras.map(p=>'<p>'+p.split(/(დანებდა|ნიშანი|შეუერთდა|დაბრკოლება|მოსახვევი|გააფრთხილა|აფრქვევდა|მონაწილეობა|განსაკუთრებული|მინიშნება|ინსტრუქცია|აღმოჩენა)/g).map(w=>current.words[w]?`<span class="word" onclick="openWord('${w}')">${w}</span>`:w).join('')+'</p>').join('');showPage('reader')}
+function openWord(w){const d=current?.words[w]||Object.values(stories).map(s=>s.words[w]).find(Boolean);if(!d)return;$('modalEmoji').textContent=d[0];$('modalWord').textContent=w;$('modalDef').textContent=d[1];$('wordModal').classList.remove('hidden');window.lastWord=w;wordFound=true;localStorage.setItem('wordFound','1');update()}
+function closeWord(){$('wordModal').classList.add('hidden')}
+function speak(text){if(!('speechSynthesis'in window)){toast('ამ ბრაუზერში ხმოვანი წაკითხვა მიუწვდომელია.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ka-GE';u.rate=.88;speechSynthesis.speak(u)}
+function speakWord(){speak($('modalWord').textContent+'. '+$('modalDef').textContent)}
+function readAloud(){if(current)speak(current.title+'. '+current.paras.join(' '))}
+function stopSpeech(){if('speechSynthesis'in window)speechSynthesis.cancel()}
+function renderWords(){let all={};stories.forEach(s=>Object.entries(s.words).forEach(([w,d])=>all[w]=d));$('wordGrid').innerHTML=Object.entries(all).map(([w,d])=>`<button class="answer" onclick="openWord('${w}')"><span style="font-size:25px">${d[0]}</span><br><b>${w}</b><br><span class="small muted">დააჭირე განმარტებისთვის</span></button>`).join('')}
+function startQuiz(){questionIndex=0;score=0;answered=false;showPage('games');renderQuestion()}
+function renderQuestion(){if(questionIndex>=current.questions.length){$('gamePanel').innerHTML=`<div style="text-align:center"><div style="font-size:60px">🎉</div><h2>ყოჩაღ! თამაში დასრულებულია!</h2><p>სწორი პასუხები: ${score} / ${current.questions.length}</p><p>${score===3?'შესანიშნავად გაიგე ამბავი!':'კარგი მცდელობაა! შეგიძლია ამბავს კიდევ ერთხელ გადახედო.'}</p><button class="primary" onclick="finishStory()">🏅 დავასრულე</button> <button class="soft" onclick="startQuiz()">კიდევ ერთხელ</button></div>`;return}
+let q=current.questions[questionIndex];$('gamePanel').innerHTML=`<div class="tags"><span class="tag">მისია ${questionIndex+1} / ${current.questions.length}</span><span class="tag">🧠 გაიაზრე ამბავი</span></div><div class="quiz-q">${q[0]}</div><div class="answers">${q[1].map((a,i)=>`<button class="answer" onclick="checkAnswer(${i},this)">${['🅰️','🅱️','🅾️'][i]} ${a}</button>`).join('')}</div><div id="feedback" class="feedback"></div><button id="nextQ" class="primary hidden" onclick="questionIndex++;renderQuestion()">შემდეგი კითხვა →</button>`}
+function checkAnswer(i,btn){if(answered)return;answered=true;const q=current.questions[questionIndex];document.querySelectorAll('.answer').forEach((b,j)=>{if(j===q[2])b.classList.add('correct')});if(i===q[2]){score++;points+=5;$('feedback').textContent='სწორია! შესანიშნავი პასუხია! ⭐';$('feedback').style.color='#26845e'}else{$('feedback').textContent='კარგი მცდელობაა! მწვანედ მონიშნული პასუხი სწორია.';$('feedback').style.color='#b65a65'}localStorage.setItem('readPoints',points);update();$('nextQ').classList.remove('hidden')}
+function finishStory(){if(!completed.includes(current.id)){completed.push(current.id);localStorage.setItem('readCompleted',JSON.stringify(completed));points+=10;localStorage.setItem('readPoints',points)}update();renderLibrary();toast('ამბავი დასრულებულია! +10 ვარსკვლავი ⭐');showPage('library')}
+function shareStory(){const title=$('shareStory').value;const story=stories.find(s=>s.id===title);const msg=`წავიკითხე ამბავი „${story?.title||'ჩემი ამბავი'}“. ჩემი საყვარელი პერსონაჟია ${$('favorite').value||'ჯერ არ ამირჩევია'}. საინტერესო აღმოჩენა: ${$('discovery').value||'ბევრი ახალი რამ ვისწავლე!'}`;$('shareResult').textContent=msg;$('shareResult').classList.remove('hidden');if(navigator.clipboard?.writeText)navigator.clipboard.writeText(msg).then(()=>toast('ტექსტი დაკოპირდა — გაუზიარე მეგობარს!')).catch(()=>toast('შენი ტექსტი მზად არის გასაზიარებლად.'));else toast('შენი ტექსტი მზად არის გასაზიარებლად.')}
+function initCanvas(){const c=$('paint'),ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);let drawing=false;function pos(e){const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}c.addEventListener('pointerdown',e=>{drawing=true;c.setPointerCapture(e.pointerId);let p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});c.addEventListener('pointermove',e=>{if(!drawing)return;let p=pos(e);ctx.strokeStyle=$('color').value;ctx.lineWidth=$('size').value*2;ctx.lineCap='round';ctx.lineJoin='round';ctx.lineTo(p.x,p.y);ctx.stroke()});['pointerup','pointercancel'].forEach(ev=>c.addEventListener(ev,()=>drawing=false))}
+function clearCanvas(){const c=$('paint'),ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height)}
+function saveDrawing(){const a=document.createElement('a');a.download='ჩემი-ნახატი.png';a.href=$('paint').toDataURL('image/png');a.click();artSaved=true;localStorage.setItem('artSaved','1');update();toast('ნახატი შენახულია! 🎨')}
+stories.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.title;$('shareStory').appendChild(o)});
+renderLibrary();renderWords();initCanvas();update();
+</script>
+</body></html>'''
+path = Path("/mnt/data/kitkhvis_jadოსნური_samყარო.html")
+path.write_text(html, encoding="utf-8")
+print(path, path.stat().st_size)
